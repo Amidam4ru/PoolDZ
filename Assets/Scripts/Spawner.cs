@@ -16,17 +16,17 @@ public class Spawner : MonoBehaviour
     private ObjectPool<Cube> _cubesPool;
     private WaitForSeconds _sleepTime;
     private Coroutine _createCubeCorutine;
-    private List<LifeTimer> _lifeTimers;
+    private List<Cube> _cubes;
 
     private void Awake()
     {
-        _lifeTimers = new List<LifeTimer>();
+        _cubes = new List<Cube>();
 
         _cubesPool = new ObjectPool<Cube>(
             createFunc: () => InstantiateCube(),
             actionOnGet: (cube) => ActionOnGet(cube),
             actionOnRelease: (cube) => cube.gameObject.SetActive(false),
-            actionOnDestroy: (cube) => Destroy(cube.gameObject),
+            actionOnDestroy: (cube) => DestroyCube(cube),
             collectionCheck: true,
             defaultCapacity: _capasity,
             maxSize: _maxSize
@@ -37,14 +37,6 @@ public class Spawner : MonoBehaviour
     {
         _sleepTime = new WaitForSeconds(_delayTime);
         _createCubeCorutine = StartCoroutine(CreateCube());
-    }
-
-    private void OnDisable()
-    {
-        foreach (LifeTimer lifeTimer in _lifeTimers)
-        {
-            lifeTimer.Dead -= Release;
-        }
     }
 
     private void ActionOnGet(Cube cube)
@@ -65,13 +57,16 @@ public class Spawner : MonoBehaviour
     {
         Cube cube = Instantiate(_cubePrefab);
 
-        if (cube.gameObject.TryGetComponent(out LifeTimer lifeTimer))
-        {
-            lifeTimer.Dead += Release;
-            _lifeTimers.Add(lifeTimer);
-        }
+        cube.Dead += Release;
+        _cubes.Add(cube);
         
         return cube;
+    }
+
+    private void DestroyCube(Cube cube)
+    {
+        cube.Dead -= Release;
+        Destroy(cube.gameObject);
     }
 
     private IEnumerator CreateCube()

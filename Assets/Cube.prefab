@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 455825918640975034}
   - component: {fileID: -6627880614759055492}
   - component: {fileID: -1714440136638080786}
-  - component: {fileID: 6543760492088913882}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -154,6 +153,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fb16702f2daaf3469e0eb251c7d6ce3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cube
+  _minLiveTime: 2
+  _maxLiveTime: 6
 --- !u!114 &-1714440136638080786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,17 +167,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd619b0e9c3e94e4e9314b8e178dd9db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColorChanger
---- !u!114 &6543760492088913882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6000504333134321185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c142a72ebe064d2408a9d3533146c1c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LifeTimer
-  _minLiveTime: 2
-  _maxLiveTime: 6
